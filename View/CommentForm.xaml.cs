@@ -7,9 +7,6 @@ using System.Windows;
 
 namespace BookingApp.View
 {
-    /// <summary>
-    /// Interaction logic for CommentForm.xaml
-    /// </summary>
     public partial class CommentForm : Window
     {
 
@@ -82,7 +79,7 @@ namespace BookingApp.View
                 Comment updatedComment = _repository.Update(SelectedComment);
                 if (updatedComment != null)
                 {
-                    // Update observable collection
+                   
                     int index = CommentsOverview.Comments.IndexOf(SelectedComment);
                     CommentsOverview.Comments.Remove(SelectedComment);
                     CommentsOverview.Comments.Insert(index, updatedComment);

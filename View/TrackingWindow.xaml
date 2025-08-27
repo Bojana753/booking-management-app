@@ -1,0 +1,72 @@
+﻿<Window x:Class="BookingApp.TrackingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tour Tracking" Height="500" Width="700"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Tour Info -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock x:Name="TourNameTextBlock" FontSize="18" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBlock x:Name="TourInfoTextBlock" FontSize="12" Foreground="Gray"/>
+        </StackPanel>
+
+        <!-- Current Status -->
+        <Border Grid.Row="1" Background="LightBlue" CornerRadius="5" Padding="10" Margin="0,0,0,15">
+            <StackPanel>
+                <TextBlock Text="Current Status:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBlock x:Name="CurrentStatusTextBlock" FontSize="14"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Key Points List -->
+        <DataGrid x:Name="KeyPointsDataGrid" Grid.Row="2" 
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="True" 
+                  CanUserAddRows="False"
+                  RowHeight="35"
+                  AlternatingRowBackground="LightGray"
+                  GridLinesVisibility="Horizontal"
+                  Margin="0,0,0,15">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Order" Binding="{Binding Order}" Width="60"/>
+                <DataGridTextColumn Header="Key Point" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="120">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding StatusText}" Value="REACHED">
+                                    <Setter Property="Foreground" Value="Green"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding StatusText}" Value="CURRENT">
+                                    <Setter Property="Foreground" Value="Blue"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding StatusText}" Value="PENDING">
+                                    <Setter Property="Foreground" Value="Orange"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button x:Name="JoinTourButton" Content="Join Tour at Current Location" 
+                    Width="200" Height="35" Margin="0,0,10,0"
+                    Background="Green" Foreground="White"
+                    Click="JoinTourButton_Click"/>
+            <Button x:Name="RefreshButton" Content="Refresh" 
+                    Width="100" Height="35"
+                    Click="RefreshButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

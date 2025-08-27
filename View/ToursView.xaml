@@ -1,0 +1,68 @@
+﻿<Window x:Class="BookingApp.View.ToursView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookingApp.View"
+        mc:Ignorable="d"
+        Title="ToursView" Height="500" Width="900">
+    <Grid Margin="10">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+       
+        <StackPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0 0 0 10">
+            <StackPanel Margin="5" VerticalAlignment="Center">
+                <Label Content="City" HorizontalAlignment="Left"/>
+                <TextBox Name="CityTextBox" Width="120"/>
+            </StackPanel>
+
+            <StackPanel Margin="5" VerticalAlignment="Center">
+                <Label Content="Country" HorizontalAlignment="Left"/>
+                <TextBox Name="CountryTextBox" Width="120"/>
+            </StackPanel>
+
+            <StackPanel Margin="5" VerticalAlignment="Center">
+                <Label Content="Duration" HorizontalAlignment="Left"/>
+                <TextBox Name="DurationTextBox" Width="80"/>
+            </StackPanel>
+
+            <StackPanel Margin="5" VerticalAlignment="Center">
+                <Label Content="Language" HorizontalAlignment="Left"/>
+                <TextBox Name="LanguageTextBox" Width="100"/>
+            </StackPanel>
+
+            <StackPanel Margin="5" VerticalAlignment="Center">
+                <Label Content="Max people" HorizontalAlignment="Left"/>
+                <TextBox Name="MaxNumberOfPeopleTextBox" Width="80"/>
+            </StackPanel>
+
+            <Button Content="Search" Width="100" Height="30" VerticalAlignment="Bottom" Margin="10 0 0 0"
+                    Name="Search" Click="Search_Click"/>
+        </StackPanel>
+
+       
+        <DataGrid x:Name="ToursDataGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Grid.Row="1"
+                  Margin="0"
+                  CanUserResizeColumns="True"
+                  CanUserResizeRows="False"
+                  SelectionMode="Single"
+                  HeadersVisibility="Column">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="City" Binding="{Binding City}" Width="*" />
+                <DataGridTextColumn Header="Country" Binding="{Binding Country}" Width="*" />
+                <DataGridTextColumn Header="Duration" Binding="{Binding Duration}" Width="*" />
+                <DataGridTextColumn Header="Language" Binding="{Binding Language}" Width="*" />
+                <DataGridTextColumn Header="Max people" Binding="{Binding MaxNumberOfPeople}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </Grid>
+</Window>
