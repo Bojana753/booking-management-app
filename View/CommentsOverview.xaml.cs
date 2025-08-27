@@ -5,9 +5,7 @@ using System.Windows;
 
 namespace BookingApp.View
 {
-    /// <summary>
-    /// Interaction logic for CommentsOverview.xaml
-    /// </summary>
+   
     public partial class CommentsOverview : Window
     {
 

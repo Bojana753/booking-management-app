@@ -6,12 +6,9 @@ using System.Windows;
 
 namespace BookingApp.View
 {
-    /// <summary>
-    /// Interaction logic for SignInForm.xaml
-    /// </summary>
-    public partial class SignInForm : Window
+   
+    public partial class SignInForm : Window, INotifyPropertyChanged
     {
-
         private readonly UserRepository _repository;
 
         private string _username;
@@ -45,24 +42,26 @@ namespace BookingApp.View
         private void SignIn(object sender, RoutedEventArgs e)
         {
             User user = _repository.GetByUsername(Username);
+
             if (user != null)
             {
-                if(user.Password == txtPassword.Password)
+                if (user.Password == txtPassword.Password)
                 {
-                    CommentsOverview commentsOverview = new CommentsOverview(user);
-                    commentsOverview.Show();
-                    Close();
-                } 
+                    
+                    MainWindow mainWindow = new MainWindow(user);
+                    mainWindow.Show();
+
+                    this.Close(); 
+                }
                 else
                 {
-                    MessageBox.Show("Wrong password!");
+                    MessageBox.Show("Wrong password!", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             }
             else
             {
-                MessageBox.Show("Wrong username!");
+                MessageBox.Show("Wrong username!", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
-            
         }
     }
 }
