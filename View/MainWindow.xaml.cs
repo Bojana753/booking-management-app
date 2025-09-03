@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Model;
 using BookingApp.Repository;
-using BookingApp.Resources.Data;
 using BookingApp.Service;
 using BookingApp.Controls;
+using BookingApp.Data;
+using BookingApp.Resources.Data;
 
 namespace BookingApp
 {
@@ -21,7 +21,7 @@ namespace BookingApp
         private User _user;
         private TourService _tourService;
 
-        private readonly string _reviewsFilePath = "reviews.csv";
+        private ReviewRepository _reviewRepository;
         private List<Review> _reviews = new List<Review>();
 
         public MainWindow(User user)
@@ -33,9 +33,10 @@ namespace BookingApp
             _user = user;
             _tourService = new TourService();
 
+            _reviewRepository = new ReviewRepository(); 
             LoadTours();
             LoadMyTours();
-            LoadReviewsFromFile();
+            LoadReviews();
             LoadActiveTours();
         }
 
@@ -229,48 +230,10 @@ namespace BookingApp
             LoadActiveTours();
         }
 
-        private void LoadReviewsFromFile()
+        private void LoadReviews()
         {
-            _reviews.Clear();
-
-            if (File.Exists(_reviewsFilePath))
-            {
-                var lines = File.ReadAllLines(_reviewsFilePath);
-                foreach (var line in lines)
-                {
-                    var parts = line.Split(';');
-                    if (parts.Length >= 7)
-                    {
-                        var review = new Review
-                        {
-                            TourName = parts[0],
-                            UserName = parts[1],
-                            Date = parts[2],
-                            Knowledge = int.Parse(parts[3]),
-                            LanguageRating = int.Parse(parts[4]),
-                            Experience = int.Parse(parts[5]),
-                            Text = parts[6]
-                        };
-
-                        // Učitaj slike ako postoje
-                        if (parts.Length > 7 && !string.IsNullOrEmpty(parts[7]))
-                        {
-                            review.Images = parts[7].Split('|').Where(img => !string.IsNullOrEmpty(img)).ToList();
-                        }
-
-                        _reviews.Add(review);
-                    }
-                }
-            }
-
+            _reviews = _reviewRepository.GetAllReviews();
             UpdateReviewsDataGrid();
-        }
-
-        private void SaveReviewToFile(Review review)
-        {
-            string imagesPart = review.Images.Count > 0 ? string.Join("|", review.Images) : "";
-            string line = $"{review.TourName};{review.UserName};{review.Date};{review.Knowledge};{review.LanguageRating};{review.Experience};{review.Text};{imagesPart}";
-            File.AppendAllLines(_reviewsFilePath, new[] { line });
         }
 
         private void MyToursLeaveReviewButton_Click(object sender, RoutedEventArgs e)
@@ -298,11 +261,11 @@ namespace BookingApp
                                 Knowledge = reviewWindow.GetKnowledgeRating(),
                                 LanguageRating = reviewWindow.GetLanguageRating(),
                                 Experience = reviewWindow.GetExperienceRating(),
-                                Images = reviewWindow.GetImages() // Dodaj slike iz review prozora
+                                Images = reviewWindow.GetImages()
                             };
 
                             _reviews.Add(newReview);
-                            SaveReviewToFile(newReview);
+                            _reviewRepository.AddReview(newReview);
                             UpdateReviewsDataGrid();
                         }
                     }
@@ -320,7 +283,6 @@ namespace BookingApp
             ReviewsDataGrid.ItemsSource = _reviews;
         }
 
-        // Event handler za učitavanje slika u ImageViewerControl
         private void ImageViewer_Loaded(object sender, RoutedEventArgs e)
         {
             var imageViewer = sender as ImageViewerControl;
@@ -346,7 +308,7 @@ namespace BookingApp
                     if (result == MessageBoxResult.Yes)
                     {
                         _reviews.Remove(selectedReview);
-                        SaveAllReviewsToFile();
+                        _reviewRepository.DeleteReview(selectedReview);
                         UpdateReviewsDataGrid();
                     }
                 }
@@ -355,16 +317,6 @@ namespace BookingApp
             {
                 MessageBox.Show("Select a review first!");
             }
-        }
-
-        private void SaveAllReviewsToFile()
-        {
-            var lines = _reviews.Select(r =>
-            {
-                string imagesPart = r.Images.Count > 0 ? string.Join("|", r.Images) : "";
-                return $"{r.TourName};{r.UserName};{r.Date};{r.Knowledge};{r.LanguageRating};{r.Experience};{r.Text};{imagesPart}";
-            });
-            File.WriteAllLines(_reviewsFilePath, lines);
         }
     }
 }
