@@ -11,13 +11,12 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Tour Info -->
         <TextBlock Grid.Row="0" x:Name="TourInfoText" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
 
-        <!-- Current People -->
+ 
         <ListBox Grid.Row="1" x:Name="CurrentPeopleList" Height="150" Margin="0,0,0,10"/>
 
-        <!-- Add Person -->
+    
         <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10">
             <TextBox x:Name="NameTextBox" Width="120" Margin="2" Text="Name" GotFocus="TextBox_GotFocus"/>
             <TextBox x:Name="SurnameTextBox" Width="120" Margin="2" Text="Surname" GotFocus="TextBox_GotFocus"/>
@@ -25,10 +24,9 @@
             <Button x:Name="AddButton" Content="Add" Width="80" Margin="10,0,0,0" Click="AddButton_Click"/>
         </StackPanel>
 
-        <!-- Delete Button -->
         <Button Grid.Row="3" x:Name="DeleteButton" Content="Delete Selected" Width="150" Margin="0,0,0,10" Click="DeleteButton_Click"/>
 
-        <!-- Save/Cancel -->
+       
         <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
             <Button x:Name="SaveButton" Content="Save" Width="120" Margin="10" Click="SaveButton_Click"/>
             <Button x:Name="CancelButton" Content="Cancel" Width="120" Margin="10" Click="CancelButton_Click"/>

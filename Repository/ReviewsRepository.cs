@@ -14,14 +14,14 @@ namespace BookingApp.Data
         {
             _filePath = filePath;
 
-            // Ako fajl ne postoji, kreiraj prazan JSON fajl
+          
             if (!File.Exists(_filePath))
             {
                 File.WriteAllText(_filePath, "[]");
             }
         }
 
-        // Učitaj sve recenzije iz fajla
+       
         public List<Review> GetAllReviews()
         {
             try
@@ -35,7 +35,7 @@ namespace BookingApp.Data
             }
         }
 
-        // Dodaj novu recenziju
+     
         public void AddReview(Review review)
         {
             var reviews = GetAllReviews();
@@ -43,7 +43,7 @@ namespace BookingApp.Data
             SaveReviewsToFile(reviews);
         }
 
-        // Obriši recenziju
+  
         public void DeleteReview(Review review)
         {
             var reviews = GetAllReviews();
@@ -51,14 +51,14 @@ namespace BookingApp.Data
             SaveReviewsToFile(reviews);
         }
 
-        // Sačuvaj listu recenzija u fajl
+       
         private void SaveReviewsToFile(List<Review> reviews)
         {
             string json = JsonSerializer.Serialize(reviews, new JsonSerializerOptions { WriteIndented = true });
             File.WriteAllText(_filePath, json);
         }
 
-        // Opcionalno: pronađi recenzije po imenu ture
+     
         public List<Review> GetReviewsByTour(string tourName)
         {
             var reviews = GetAllReviews();

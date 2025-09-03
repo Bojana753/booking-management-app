@@ -11,13 +11,13 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Tour Info -->
+      
         <StackPanel Grid.Row="0" Margin="0,0,0,20">
             <TextBlock x:Name="TourNameTextBlock" FontSize="18" FontWeight="Bold" Margin="0,0,0,5"/>
             <TextBlock x:Name="TourInfoTextBlock" FontSize="12" Foreground="Gray"/>
         </StackPanel>
 
-        <!-- Current Status -->
+      
         <Border Grid.Row="1" Background="LightBlue" CornerRadius="5" Padding="10" Margin="0,0,0,15">
             <StackPanel>
                 <TextBlock Text="Current Status:" FontWeight="Bold" Margin="0,0,0,5"/>
@@ -25,7 +25,7 @@
             </StackPanel>
         </Border>
 
-        <!-- Key Points List -->
+     
         <DataGrid x:Name="KeyPointsDataGrid" Grid.Row="2" 
                   AutoGenerateColumns="False" 
                   IsReadOnly="True" 
@@ -58,7 +58,7 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <!-- Action Buttons -->
+      
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center">
             <Button x:Name="JoinTourButton" Content="Join Tour at Current Location" 
                     Width="200" Height="35" Margin="0,0,10,0"

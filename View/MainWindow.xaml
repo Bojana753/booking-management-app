@@ -9,7 +9,7 @@
     <Grid Margin="10">
         <TabControl x:Name="MainTabControl">
 
-            <!-- HOME TAB -->
+           
             <TabItem Header="Home">
                 <Grid Margin="10">
                     <Grid.RowDefinitions>
@@ -18,7 +18,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <!-- Filteri -->
+                   
                     <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10" VerticalAlignment="Top">
                         <StackPanel Margin="2">
                             <TextBlock Text="City" />
@@ -43,7 +43,7 @@
                         <Button x:Name="SearchButton" Content="Search" Width="100" Margin="10,0,0,0" Click="SearchButton_Click"/>
                     </StackPanel>
 
-                    <!-- Lista tura -->
+                   
                     <DataGrid x:Name="ToursDataGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="2*" />
@@ -59,7 +59,7 @@
                 </Grid>
             </TabItem>
 
-            <!-- MY TOURS TAB -->
+           
             <TabItem Header="My Tours">
                 <Grid Margin="10">
                     <Grid.RowDefinitions>
@@ -68,7 +68,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <!-- Filteri za My Tours -->
+                   
                     <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10" VerticalAlignment="Top">
                         <StackPanel Margin="2">
                             <TextBlock Text="City" />
@@ -108,7 +108,6 @@
                 </Grid>
             </TabItem>
 
-            <!-- REVIEWS TAB -->
             <TabItem Header="Reviews">
                 <Grid Margin="10">
                     <Grid.RowDefinitions>
@@ -155,7 +154,7 @@
                 </Grid>
             </TabItem>
 
-            <!-- TRACKING TAB -->
+           
             <TabItem Header="Tracking">
                 <Grid Margin="10">
                     <Grid.RowDefinitions>
@@ -164,13 +163,13 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <!-- Status Info -->
+                 
                     <Border Grid.Row="0" Background="LightGreen" CornerRadius="5" Padding="10" Margin="0,0,0,15">
                         <TextBlock Text="Active Tours - Tours you have reserved and are currently running" 
                                    FontWeight="Bold" HorizontalAlignment="Center"/>
                     </Border>
 
-                    <!-- Active Tours List -->
+                
                     <DataGrid x:Name="ActiveToursDataGrid" 
                               Grid.Row="1" 
                               AutoGenerateColumns="False" 
@@ -202,7 +201,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <!-- Action Buttons -->
+                   
                     <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
                         <Button x:Name="TrackTourButton" Content="Track Selected Tour" Width="150" Height="35" 
                                 Margin="0,0,10,0" Background="DodgerBlue" Foreground="White"
@@ -213,7 +212,7 @@
                 </Grid>
             </TabItem>
 
-            <!-- REQUESTS TAB -->
+         
             <TabItem Header="Requests">
                 <Grid Margin="10">
                     <Grid.RowDefinitions>
@@ -241,7 +240,7 @@
                 </Grid>
             </TabItem>
 
-            <!-- STATISTICS TAB -->
+        
             <TabItem Header="Statistics">
                 <Grid Margin="10">
                     <TextBlock Text="Statistics and reports will be displayed here." FontSize="16"/>

@@ -8,8 +8,8 @@ namespace BookingApp.Model
         public int Id { get; set; }
         public string Name { get; set; }
         public int TourId { get; set; }
-        public int Order { get; set; } // Redosled ključnih tačaka u turi
-        public bool IsReached { get; set; } // Da li je tura stigla do ove tačke
+        public int Order { get; set; }
+        public bool IsReached { get; set; }
 
         public KeyPoint() { }
 
