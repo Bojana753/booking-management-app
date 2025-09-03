@@ -8,13 +8,13 @@
             <ColumnDefinition Width="3*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- LEVA STRANA -->
+
         <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
             <StackPanel>
                 <Label Name="InfoLabel" FontWeight="Bold" Margin="0,0,0,15" 
                        Content="Neki tekst da stoji kao placeholder"/>
 
-                <!-- Knowledge -->
+             
                 <StackPanel Orientation="Vertical" Margin="0,0,0,10">
                     <Label>Knowledge</Label>
                     <ComboBox x:Name="KnowledgeComboBox" Width="200" Margin="0,5,0,0">
@@ -26,7 +26,7 @@
                     </ComboBox>
                 </StackPanel>
 
-                <!-- Language -->
+             
                 <StackPanel Orientation="Vertical" Margin="0,0,0,10">
                     <Label>Language</Label>
                     <ComboBox x:Name="LanguageComboBox" Width="200" Margin="0,5,0,0">
@@ -38,7 +38,7 @@
                     </ComboBox>
                 </StackPanel>
 
-                <!-- Experience -->
+                
                 <StackPanel Orientation="Vertical" Margin="0,0,0,10">
                     <Label>Experience</Label>
                     <ComboBox x:Name="ExperienceComboBox" Width="200" Margin="0,5,0,0">
@@ -50,7 +50,7 @@
                     </ComboBox>
                 </StackPanel>
 
-                <!-- Images List -->
+         
                 <StackPanel Margin="0,0,0,10">
                     <Label Content="Images:" Margin="0,0,0,5"/>
                     <ListView x:Name="ImagesListView" Height="120" SelectionChanged="ImagesListView_SelectionChanged">
@@ -66,12 +66,12 @@
                     </StackPanel>
                 </StackPanel>
 
-                <!-- Save Button -->
+              
                 <Button Content="Save" Width="100" Height="30" HorizontalAlignment="Center" Click="SaveButton_Click"/>
             </StackPanel>
         </ScrollViewer>
 
-        <!-- DESNA STRANA -->
+      
         <StackPanel Grid.Column="1" Margin="5">
             <TextBox x:Name="CommentTextBox" Height="150" Margin="0,0,0,15"
                      TextWrapping="Wrap" AcceptsReturn="True"
@@ -82,7 +82,6 @@
                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
 
-            <!-- Cancel Button -->
             <Button Content="Cancel" Width="100" Height="30" HorizontalAlignment="Center" 
                     Click="CancelButton_Click"/>
         </StackPanel>

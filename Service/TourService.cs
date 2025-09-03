@@ -27,14 +27,12 @@ namespace BookingApp.Service
             var allReservations = _reservationRepository.GetAll();
             var allPeopleOnTour = _peopleOnTourRepository.GetAll();
 
-            // Pronađi ID-jeve tura na koje je korisnik rezervisan
             var userTourIds = allPeopleOnTour
                 .Where(p => p.PeopleId == userId)
                 .Select(p => p.TourId)
                 .Distinct()
                 .ToList();
 
-            // Vrati samo ture koje su počele i još nisu završene
             return allTours.Where(t =>
                 userTourIds.Contains(t.Id) &&
                 IsActiveTour(t)).ToList();
@@ -45,7 +43,6 @@ namespace BookingApp.Service
             DateTime now = DateTime.Now;
             DateTime endDate = tour.StartDate.AddDays(tour.Duration);
 
-            // Tura je aktivna ako je počela ali nije završena
             return tour.StartDate <= now && now <= endDate;
         }
 
@@ -56,10 +53,10 @@ namespace BookingApp.Service
                 .FirstOrDefault();
 
             if (peopleOnTour == null)
-                return false; // Korisnik nije rezervisan za ovu turu
+                return false;
 
             if (peopleOnTour.IsPresent)
-                return false; // Korisnik se već priključio
+                return false; 
 
             return true;
         }
@@ -72,7 +69,6 @@ namespace BookingApp.Service
 
             if (peopleOnTour != null && !peopleOnTour.IsPresent)
             {
-                // Dobij trenutni KeyPoint ture
                 var currentKeyPointOrder = _keyPointRepository.GetCurrentKeyPointOrderForTour(tourId);
                 var currentKeyPoint = _keyPointRepository.GetByTourId(tourId)
                     .Where(kp => kp.Order == currentKeyPointOrder && kp.IsReached)

@@ -9,8 +9,8 @@ namespace BookingApp.Model
         public int ReservationId { get; set; }
         public int PeopleId { get; set; }
         public int TourId { get; set; }
-        public int? KeyPointId { get; set; } // Nullable jer možda osoba nije još stigla do nijedne tačke
-        public bool IsPresent { get; set; } // Da li je osoba prisutna na turi
+        public int? KeyPointId { get; set; } 
+        public bool IsPresent { get; set; } 
 
         public PeopleOnTour() { }
 

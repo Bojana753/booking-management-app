@@ -115,7 +115,7 @@ namespace BookingApp
             {
                 _tourService.JoinUserToTour(_user.Id, _tour.Id);
                 MessageBox.Show("Successfully joined the tour!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-                LoadKeyPoints(); // Refresh the display
+                LoadKeyPoints();
             }
             catch (System.Exception ex)
             {
@@ -130,7 +130,7 @@ namespace BookingApp
     }
 }
 
-// Dodatno - KeyPoint Display Model za lakše prikazivanje
+
 public class KeyPointDisplayModel
 {
     public int Id { get; set; }

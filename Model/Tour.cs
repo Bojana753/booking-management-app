@@ -18,7 +18,7 @@ namespace BookingApp.Model
         public int MaxNumberOfPeople { get; set; }
         public TourStatus Status { get; set; }
 
-        // ✅ Novi atribut
+       
         public DateTime StartDate { get; set; }
 
         public Tour() { }
@@ -74,7 +74,7 @@ namespace BookingApp.Model
                 Language,
                 MaxNumberOfPeople.ToString(),
                 Status.ToString(),
-                StartDate.ToString("o") // ISO 8601 format
+                StartDate.ToString("o") 
             };
         }
 

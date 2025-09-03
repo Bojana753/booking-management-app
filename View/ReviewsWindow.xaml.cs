@@ -19,7 +19,7 @@ namespace BookingApp
             _tourName = tourName;
             InfoLabel.Content = $"Leave a review for: {_tourName}";
 
-            // Kreiraj folder za slike ako ne postoji
+           
             _imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
             if (!Directory.Exists(_imagesFolder))
                 Directory.CreateDirectory(_imagesFolder);
@@ -36,7 +36,7 @@ namespace BookingApp
                 string selectedPath = openFileDialog.FileName;
                 string fileName = Path.GetFileName(selectedPath);
 
-                // Kopiraj sliku u folder aplikacije
+              
                 string destPath = Path.Combine(_imagesFolder, $"{Guid.NewGuid()}_{fileName}");
                 File.Copy(selectedPath, destPath, true);
 
