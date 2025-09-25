@@ -37,5 +37,12 @@ namespace BookingApp.Model
             Password = values[2];
             Type= (UserType)Enum.Parse(typeof(UserType), values[3]);
         }
+        public static User ParseFromString(string data)
+        {
+            var values = data.Split('|');
+            User user = new User();
+            user.FromCSV(values);
+            return user;
+        }
     }
 }

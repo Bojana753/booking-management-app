@@ -1,4 +1,5 @@
 ﻿using BookingApp.Model;
+using BookingApp.Model.Enums;
 using BookingApp.Repository;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -25,7 +26,8 @@ namespace BookingApp.View
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
+
 
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
@@ -47,11 +49,27 @@ namespace BookingApp.View
             {
                 if (user.Password == txtPassword.Password)
                 {
-                    
-                    MainWindow mainWindow = new MainWindow(user);
-                    mainWindow.Show();
+                    switch (user.Type)
+                    {
+                        case UserType.OWNER:
+                            OwnerDashboard owner = new OwnerDashboard(user);
+                            owner.Show();
+                            break;
 
-                    this.Close(); 
+                        case UserType.GUEST:
+                        case UserType.GUIDE:
+                        case UserType.TOURIST:
+
+                            MainWindow mainWindow = new MainWindow(user);  // Napravite dashboard za svoje uloge
+                                mainWindow.Show();
+                                break;
+                            
+                       
+
+                        default:
+                            MessageBox.Show("Nepoznata uloga korisnika.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                            return;
+                    }
                 }
                 else
                 {

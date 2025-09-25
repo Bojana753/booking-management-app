@@ -7,6 +7,7 @@ using System.Windows;
 using System.Windows.Controls;
 
 namespace BookingApp
+
 {
     public partial class ReservationWindow : Window
     {
