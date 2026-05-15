@@ -1,6 +1,6 @@
 # Booking App
 
-> WPF desktop aplikacija za pretragu i rezervaciju tura, razvijena kao projekat na predmetu **Softversko inženjerstvo i informacioni sistemi (SIMS)** na Fakultetu tehničkih nauka u Novom Sadu.
+> WPF desktop aplikacija za pretragu i rezervaciju tura, razvijena kao projekat na predmetu **Specifikacija i modeliranje softvera (SIMS)** na Fakultetu tehničkih nauka u Novom Sadu.
 
 ---
 
@@ -117,5 +117,5 @@ BookingApp/
 - Bojana Milošević
 - Vasilisa Petrović
 
-Predmet: Softversko inženjerstvo i informacioni sistemi (SIMS)  
+Predmet: Specifikacija i modeliranje softvera (SIMS)  
 Fakultet tehničkih nauka, Novi Sad, 2025.
