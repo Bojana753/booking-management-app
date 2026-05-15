@@ -65,7 +65,7 @@ Booking App omogućava turistima da pretražuju i rezervišu ture, prate status 
 
 1. Kloniraj repozitorijum:
 ```bash
-git clone https://github.com/Bojana753/sims-booking-app.git
+git clone https://github.com/Bojana753/wpf-booking-app.git
 ```
 
 2. Otvori fajl `BookingApp.sln` u Visual Studio-u
